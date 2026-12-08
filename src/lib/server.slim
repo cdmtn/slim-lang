@@ -320,7 +320,7 @@ class Server {
 				"js": {
 					tag: "script",
 					attr: "src"
-				},
+				}
 			}
 
 			content.forEach(c => {
@@ -378,6 +378,23 @@ class Server {
                 additionalScript += `
                     const __onload = ${String(onload)};__onload({ port: ${this.port}});
                 `
+            }
+            if("meta" in options) {
+                const metas: array = options.meta
+
+                metas.forEach(m => {
+                    const id = Math.floor(Math.random() * 9999999)
+
+                    additionalScript += `
+                        const meta_${id} = document.createElement("meta");
+
+                        ${Object.entries(m).map(([key, value]) =>
+                            `meta_${id}.setAttribute('${key}', '${value}');`
+                        ).join("\n")}
+
+                        document.head.appendChild(meta_${id});
+                    `
+                })
             }
         }
 

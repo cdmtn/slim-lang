@@ -50,6 +50,7 @@ server.page("/{...path}", props => App(props), { hydrate: App })
 - `icon`: the favicon URL;
 - `head`: a list of `.css` and `.js` URLs to add to the page's head;
 - `onload`: a function that runs in the browser when the page loads.
+- `meta`: A set of meta tags. An array containing objects with keys—these keys will be inserted as attributes in the meta tag, and their values will be inserted as attribute values.
 
 Pages, `get` routes and static files answer `GET` and `HEAD` (other methods get 405); `api` routes take any method, and their bodies are limited to 1 MB unless `"bodyLimit"` in `slimserver.json` or `server.api(path, handler, { limit })` says otherwise. A body that is not valid JSON gets a 400, a body over the limit a 413. Static files support ranges and caching headers. A route that throws answers 500 and the error is logged. The live-reload endpoint exists only in dev mode. There a change to a `.slim` file rebuilds and reloads the page, which keeps its address and scroll, and a change to a `.css` file swaps the page's stylesheets with that name without a reload.
 

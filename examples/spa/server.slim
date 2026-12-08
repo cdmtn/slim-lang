@@ -12,6 +12,18 @@ server.get("/api/projects/{id}", (req, res, params) => {
     res.end(JSON.stringify(project))
 })
 
-server.page("/{...path}", props => App(props), { hydrate: App, title: "Slim SPA", head: ["/public/app.css"] })
+server.page("/{...path}", props => App(props), 
+    { 
+        hydrate: App, 
+        title: "Slim SPA", 
+        head: ["/public/app.css"],
+        meta: [
+            {
+                name: "viewport",
+                content: "width=device-width, initial-scale=1.0"
+            }
+        ]
+    }
+)
 
 server.start()
