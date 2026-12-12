@@ -1,23 +1,6 @@
-# What is Slim?
+# Getting started
 
-Slim extends JavaScript with runtime types, structs, operators and components, and compiles to plain JavaScript (ES modules).
-
-Slim builds on JavaScript syntax: it adds keywords (`struct`, `enum`, `type`, `trait`, `component`, `state`, `func`, `use`, `match`...), type annotations and a few operators on top of the language you already know. The compiler also checks your code statically, so some JavaScript that would only fail when it runs (an undeclared name, a call with the wrong arguments) is a compile error in Slim.
-
-## Why Slim?
-
-Slim is for projects where data validation needs to stay in the running program. Types are not erased: typed variables, parameters, return values and structs check the values they receive at runtime, and a static checker reports what it can prove at compile time. Slim compiles to JavaScript and works directly with npm packages. It fits API clients and servers, CLI tools, scripts, UI forms, libraries and embedded JavaScript environments.
-
-| | JavaScript | TypeScript | Slim |
-|---|---|---|---|
-| Static checks | No | Yes | Yes, where possible |
-| Runtime validation | Manual | Manual or libraries | Built in for typed values and structs |
-| Data modelling | Objects and classes | Interfaces and types | Structs, enums, defaults, inheritance, validators |
-| API and external data | Trust it or validate manually | Types are erased at runtime | Validate at the boundary with a `struct` or `type` |
-| Components | Native APIs or a framework | Native APIs or a framework | Reactive components and custom elements, no virtual DOM |
-| Tooling | Depends on the project | Depends on the project | Compiler, formatter, test runner, REPL, dev server, web server; package manager `spm` as a separate package |
-
-Slim does not aim to replace TypeScript everywhere. It is useful when runtime guarantees and built-in language tools matter.
+The first steps with Slim. What it is and what it is for: see the [README](../README.md).
 
 ## A first look
 
@@ -50,6 +33,21 @@ TypeError: "User.age" expects int, got string
   const u: User = { name: "Ada", age: "old" }
                                       ^
 ```
+
+## Main commands
+
+| Command | What it does |
+|---|---|
+| `slmc init` | Create `slimconfig.json` and a starter `index.slim` |
+| `slmc build` | Compile the project into `slim-dist/` (`--release`, `--no-check`, `--force`) |
+| `slmc run` | Build and run the project |
+| `slmc server --dev` | Run the Slim server with watch, rebuild and live reload |
+| `slmc test` | Run `*.test.slim` files (`--filter`, `--coverage`) |
+| `slmc fmt` | Format Slim source |
+| `slmc repl` | Interactive REPL |
+| `spm i <name>` | Install a package (`@slim-lang/spm`) |
+
+All commands and options: [slmc](04-CLI/01-slmc.md), [spm](04-CLI/02-spm.md).
 
 ## Next steps
 

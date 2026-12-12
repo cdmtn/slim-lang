@@ -21,9 +21,11 @@ User.verify(fromApi) // ❌ StructError: "User.roles" expected string[], got int
 
 Slim works with npm packages and the JavaScript ecosystem, and it ships its own tools: a compiler with a static checker, a formatter, a test runner, a REPL, a dev server and a web server, plus a package manager, `spm`, installed separately.
 
+What Slim is and what it is for: see the [README](../README.md).
+
 ## Getting started
 
-- [What is Slim?](01-start.md): why Slim exists and how it compares to JavaScript and TypeScript
+- [Getting started](01-start.md): a first example, the main API and where to go next
 - [Installation](02-installation.md): installing the CLI and creating a project
 
 ## The language
